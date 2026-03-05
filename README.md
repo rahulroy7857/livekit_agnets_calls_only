@@ -72,13 +72,14 @@ You will need the following accounts:
     VOBIZ_PASSWORD=...
     VOBIZ_OUTBOUND_NUMBER=+91...
     ```
-3.  **Set Trunk ID in `agent.py`**:
-    *   If you haven't created a trunk yet, you'll need to create one using the LiveKit CLI or setup script.
-    *   Once created, get the `TRUNK_ID` (starts with `ST_...`).
-    *   Open `agent.py` and update line 25:
-        ```python
-        OUTBOUND_TRUNK_ID = "ST_xxxxxxxxx"
+3.  **Create SIP trunk and set Trunk ID**:
+    *   Create a trunk and get the trunk ID:
+        ```powershell
+        python setup_trunk.py --create
         ```
+    *   Copy the printed `OUTBOUND_TRUNK_ID=ST_xxx` into your `.env` file.
+    *   (Optional) List existing trunks: `python setup_trunk.py --list`
+    *   Update trunk credentials: `python setup_trunk.py` (no args)
 
 ---
 

@@ -162,7 +162,7 @@ async def entrypoint(ctx: agents.JobContext):
         stt=deepgram.STT(model="nova-3", language="multi"),
         llm=openai.LLM(model="gpt-4o-mini"),
         tts=_build_tts(),
-        tools=fnc_ctx.all_tools,
+        tools=list(fnc_ctx.function_tools.values()),
     )
 
     # Start the session
@@ -176,6 +176,13 @@ async def entrypoint(ctx: agents.JobContext):
     )
 
     if phone_number:
+        if not OUTBOUND_TRUNK_ID:
+            logger.error(
+                "OUTBOUND_TRUNK_ID is not set. Create a SIP trunk and add it to .env: "
+                "run 'python setup_trunk.py --create' then set OUTBOUND_TRUNK_ID=ST_xxx in .env"
+            )
+            ctx.shutdown()
+            return
         logger.info(f"Initiating outbound SIP call to {phone_number}...")
         try:
             # Create a SIP participant to dial out
